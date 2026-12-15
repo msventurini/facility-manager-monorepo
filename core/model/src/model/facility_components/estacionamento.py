@@ -1,6 +1,6 @@
 
 from core.model.src.model.facility_components.vaga import Vaga
-from core.model.src.model.state_data.history_log import History_log
+from core.model.src.model.state_data.history_log import HistoryLog
 from core.model.src.model.state_data.parking_fullness_report import (
     ParkingFullnessReport,
 )
@@ -11,7 +11,7 @@ class Estacionamento:
     def __init__(self, total_vagas: int =10) -> None:
         self.vagas: list[Vaga] = [Vaga(i+1) for i in range(total_vagas)]
 
-        self.historico: list[History_log] = []
+        self.historico: list[HistoryLog] = []
         # print([vaga.ocupada for vaga in self.vagas])
         # for vaga in self.vagas:
         #     vaga._ocupada = False
@@ -22,7 +22,7 @@ class Estacionamento:
     def estacionar(self, veiculo: Veiculo, numero_vaga: int) -> None:
         vaga: Vaga = self.vagas[numero_vaga - 1]
         vaga.ocupar(veiculo)
-        log: History_log = History_log(
+        log: HistoryLog = HistoryLog(
             action="entrada",
             car_plate=veiculo.placa
         )
@@ -32,7 +32,7 @@ class Estacionamento:
         vaga: Vaga = self.vagas[numero_vaga - 1]
         veiculo: Veiculo = vaga.liberar()
         tarifa: float = veiculo.calcular_tarifa(horas)
-        log: History_log = History_log(
+        log: HistoryLog = HistoryLog(
             action="saida",
             car_plate=veiculo.placa,
             parking_fee=tarifa

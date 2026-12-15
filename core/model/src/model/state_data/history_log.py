@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 
 @dataclass
-class History_log:
+class HistoryLog:
     action: str
     car_plate: str
     parking_fee: float | None = None
