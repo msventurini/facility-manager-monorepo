@@ -1,16 +1,20 @@
 {
     "folders": [
         {
-            "path": "./py-subprocess-testing",
+            "name": "core/model",
+            "path": "./core/model",
         },
         {
-            "path": "./swift-subprocess-testing",
+            "name": "core/view",
+            "path": "./core/view",
         },
         {
-            "path": "./referencia_professor",
+            "name": "core/controller",
+            "path": "./core/controller",
         },
 	    {
-	        "path":"."
+            "name": "project files",
+	        "path": "."
 	    }
         
     ],

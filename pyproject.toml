@@ -3,3 +3,12 @@ name = "facility-manager-monorepo"
 version = "0.1.0"
 requires-python = ">=3.15"
 dependencies = []
+
+[tool.uv.workspace]
+members = [
+    "core/controller",
+    "core/model",
+    "core/view",
+    "app/professor-reference-app",
+    "core/shared",
+]
