@@ -17,6 +17,16 @@ members = [
 name = "controller"
 version = "0.1.0"
 source = { editable = "core/controller" }
+dependencies = [
+    { name = "model" },
+    { name = "repository" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "model", editable = "core/model" },
+    { name = "repository", editable = "core/repository" },
+]
 
 [[package]]
 name = "facility-manager-monorepo"
@@ -37,6 +47,12 @@ source = { editable = "app/professor-reference-app" }
 name = "repository"
 version = "0.1.0"
 source = { editable = "core/repository" }
+dependencies = [
+    { name = "model" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "model", editable = "core/model" }]
 
 [[package]]
 name = "shared"
