@@ -1,9 +1,8 @@
-
 from model.vaga import Vaga
 
 
 class Estacionamento:
-    def __init__(self, total_vagas=10):
+    def __init__(self, total_vagas: int =10) -> None:
         self.vagas = [Vaga(i+1) for i in range(total_vagas)]
         self.historico = []
         # print([vaga.ocupada for vaga in self.vagas])

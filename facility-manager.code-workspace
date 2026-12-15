@@ -16,8 +16,12 @@
             "name": "core/controller",
             "path": "./core/controller",
         },
+        {
+            "name": "core/repository",
+            "path": "./core/repository",
+        },
 	    {
-            "name": "project files",
+            "name": "facility-manager",
 	        "path": "."
 	    }
         
@@ -28,7 +32,6 @@
             "charliermarsh.ruff",
             "ms-python.python",
             "ms-python.vscode-python-envs",
-            "ms-python.mypy-type-checker",
             "tamasfe.even-better-toml",
             "swiftlang.swift-vscode",
             "llvm-vs-code-extensions.lldb-dap",
@@ -55,7 +58,32 @@
         "chat.inlineAttachments.enabled": false,
         "chat.inlineChat.agentHost.enabled": false,
         "editor.inlineSuggest.edits.allowCodeShifting": "never",
+
+        "python-envs.workspaceSearchPaths": [
+            ".venv",
+            "*/.venv"
+        ],
         
+            
+        "[python]": {
+            "diffEditor.ignoreTrimWhitespace": false,
+            "editor.defaultColorDecorators": "never",
+            "editor.codeActions.triggerOnFocusChange": true,
+            "editor.codeActionsOnSave": {
+                "source.organizeImports.ruff": "always",
+                "source.sort.json": "always",
+                "source.fixAll.ruff": "always"
+            }
+        },
+    
+        "python.envFile": "${workspaceFolder}/.env",
+        "python-envs.defaultEnvManager": "ms-python.python:venv",
+        "python.terminal.activateEnvironment": true,
+        "python.useEnvironmentsExtension": true,
+
+        "python.pyrefly.diagnosticMode": "workspace",
+        "python.pyrefly.typeCheckingMode": "all",
+
         "telemetry.feedback.enabled": false,
         "telemetry.editStats.details.enabled": false,
         "telemetry.editStats.enabled": false,   
@@ -67,7 +95,7 @@
             "editor.formatOnSave": true
         },
         
-        "python.useEnvironmentsExtension": true,
+        
         // "python.languageServer": "None",
         "files.exclude": {
             "**/.git": true,
@@ -84,27 +112,5 @@
         
     },
     "launch": {
-        "configurations": [
-            {
-                "type": "swift",
-                "request": "launch",
-                "args": [],
-                "cwd": "${workspaceFolder:swift-subprocess-testing}",
-                "name": "Debug swift_subprocess_testing (swift-subprocess-testing)",
-                "target": "swift_subprocess_testing",
-                "configuration": "debug",
-                "preLaunchTask": "swift: Build Debug swift_subprocess_testing (swift-subprocess-testing)"
-            },
-            {
-                "type": "swift",
-                "request": "launch",
-                "args": [],
-                "cwd": "${workspaceFolder:swift-subprocess-testing}",
-                "name": "Release swift_subprocess_testing (swift-subprocess-testing)",
-                "target": "swift_subprocess_testing",
-                "configuration": "release",
-                "preLaunchTask": "swift: Build Release swift_subprocess_testing (swift-subprocess-testing)"
-            }
-        ]
     }
 }
