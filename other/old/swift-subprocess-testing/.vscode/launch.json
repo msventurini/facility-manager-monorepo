@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-subprocess-testing}",
+            "name": "Debug swift_subprocess_testing",
+            "target": "swift_subprocess_testing",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug swift_subprocess_testing"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-subprocess-testing}",
+            "name": "Release swift_subprocess_testing",
+            "target": "swift_subprocess_testing",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release swift_subprocess_testing"
+        }
+    ]
+}
