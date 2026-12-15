@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="WorkspaceSettings">
-    <project name="py-facility-manager" path="$PROJECT_DIR$/../app/py-facility-manager" />
-    <project name="swift-facility-manager" path="$PROJECT_DIR$/../app/swift-facility-manager" />
-    <option name="workspace" value="true" />
-  </component>
-</project>

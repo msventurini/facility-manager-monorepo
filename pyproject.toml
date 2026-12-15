@@ -11,4 +11,5 @@ members = [
     "core/view",
     "app/professor-reference-app",
     "core/shared",
+    "core/repository",
 ]

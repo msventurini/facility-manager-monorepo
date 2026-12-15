@@ -1,6 +1,10 @@
 {
     "folders": [
         {
+            "name": "app/professor-reference-app",
+            "path": "./app/professor-reference-app",
+        },
+        {
             "name": "core/model",
             "path": "./core/model",
         },
