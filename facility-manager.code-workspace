@@ -20,6 +20,10 @@
             "name": "core/repository",
             "path": "./core/repository",
         },
+        {
+            "name": "core/data",
+	        "path": "./core/data"
+	    },
 	    {
             "name": "facility-manager",
 	        "path": "."

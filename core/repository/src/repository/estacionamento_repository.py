@@ -1,95 +1,106 @@
-# import json
+import json
 
-# from model.caminhao import Caminhao
-# from model.carro import Carro
-# from model.moto import Moto
+from model import (
+    Caminhao,
+    Carro,
+    Estacionamento,
+    Moto,
+)
+
+from core.repository.src.repository.serializable_parking_spot import (
+    SerializableParkingSpot,
+)
+from core.repository.src.repository.serializable_vehicle import (
+    SerializableVehicle,
+)
+from repository.dados_estacionamento import DadosEstacionamento
 
 
-# class EstacionamentoRepository:
-#     ARQUIVO = "data/estacionamento.json"
+class EstacionamentoRepository:
+    ARQUIVO = "data/estacionamento.json"
 
-#     def salvar(self, estacionamento):
+    def salvar(self, estacionamento: Estacionamento) -> None:
 
-#         dados = {
-#             "historico": estacionamento.historico,
-#             "vagas": []
-#         }
 
-#         for vaga in estacionamento.vagas:
+        dados: DadosEstacionamento = DadosEstacionamento(
+            historico=estacionamento.historico,
+            vagas=[]
+        )
 
-#             if vaga.ocupada: # and vaga.veiculo is not None:
+        for vaga in estacionamento.vagas:
 
-#                 dados["vagas"].append({
-#                     "numero": vaga.numero,
-#                     "ocupada": True,
-#                     "veiculo": {
-#                         "tipo": vaga.veiculo.__class__.__name__,
-#                         "placa": vaga.veiculo.placa,
-#                         "modelo": vaga.veiculo.modelo
-#                     }
-#                 })
+            current_vehicle: SerializableVehicle | None = None
+            if vaga.veiculo is not None:
+                current_vehicle = SerializableVehicle(
+                tipo=vaga.veiculo.__class__.__name__,
+                placa=vaga.veiculo.placa,
+                modelo=vaga.veiculo.modelo
+            )
+            current_spot: SerializableParkingSpot = SerializableParkingSpot(
+                numero= vaga.numero,
+                ocupada= vaga.ocupada(),
+                veiculo= current_vehicle
+            )
 
-#             else:
+            dados["vagas"].append(current_spot)
 
-#                 dados["vagas"].append({
-#                     "numero": vaga.numero,
-#                     "ocupada": False,
-#                     "veiculo": None
-#                 })
 
-#         with open(self.ARQUIVO, "w", encoding="utf-8") as arquivo:
-#             json.dump(
-#                 dados,
-#                 arquivo,
-#                 indent=4,
-#                 ensure_ascii=False
-#             )
 
-#     def carregar(self, estacionamento):
+        with open(self.ARQUIVO, "w", encoding="utf-8") as arquivo:
+            json.dump(
+                dados,
+                arquivo,
+                indent=4,
+                ensure_ascii=False
+            )
 
-#         try:
+    def carregar(self, estacionamento: Estacionamento) -> None:
 
-#             with open(self.ARQUIVO, "r", encoding="utf-8") as arquivo:
-#                 dados = json.load(arquivo)
+        try:
 
-#         except FileNotFoundError:
-#             return
+            with open(self.ARQUIVO, "r", encoding="utf-8") as arquivo:
+                dados: DadosEstacionamento = json.load(arquivo)
 
-#         estacionamento.historico = dados["historico"]
+        except FileNotFoundError:
+            return
 
-#         for vaga_json in dados["vagas"]:
+        estacionamento.historico = dados["historico"]
 
-#             if not vaga_json["ocupada"]:
-#                 continue
+        for vaga_json in dados["vagas"]:
 
-#             dados_veiculo = vaga_json["veiculo"]
+            if vaga_json["veiculo"] is None:
+                continue
+            # if not vaga_json["ocupada"]:
+            #     continue
 
-#             tipo = dados_veiculo["tipo"]
+            dados_veiculo: SerializableVehicle = vaga_json["veiculo"]
 
-#             if tipo == "Carro":
+            tipo: str = dados_veiculo["tipo"]
 
-#                 veiculo = Carro(
-#                     dados_veiculo["placa"],
-#                     dados_veiculo["modelo"]
-#                 )
+            if tipo == "Carro":
 
-#             elif tipo == "Moto":
+                veiculo = Carro(
+                    dados_veiculo["placa"],
+                    dados_veiculo["modelo"]
+                )
 
-#                 veiculo = Moto(
-#                     dados_veiculo["placa"],
-#                     dados_veiculo["modelo"]
-#                 )
+            elif tipo == "Moto":
 
-#             elif tipo == "Caminhao":
+                veiculo = Moto(
+                    dados_veiculo["placa"],
+                    dados_veiculo["modelo"]
+                )
 
-#                 veiculo = Caminhao(
-#                     dados_veiculo["placa"],
-#                     dados_veiculo["modelo"]
-#                 )
+            elif tipo == "Caminhao":
 
-#             else:
-#                 continue
+                veiculo = Caminhao(
+                    dados_veiculo["placa"],
+                    dados_veiculo["modelo"]
+                )
 
-#             estacionamento.vagas[
-#                 vaga_json["numero"] - 1
-#             ].ocupar(veiculo)
+            else:
+                continue
+
+            estacionamento.vagas[
+                vaga_json["numero"] - 1
+            ].ocupar(veiculo)
