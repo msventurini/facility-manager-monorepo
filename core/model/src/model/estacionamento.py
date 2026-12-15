@@ -1,10 +1,15 @@
+
+from model.abstract_classes.veiculo import Veiculo
+from model.history_log import History_log
+from model.parking_fullness_report import ParkingFullnessReport
 from model.vaga import Vaga
 
 
 class Estacionamento:
     def __init__(self, total_vagas: int =10) -> None:
-        self.vagas = [Vaga(i+1) for i in range(total_vagas)]
-        self.historico = []
+        self.vagas: list[Vaga] = [Vaga(i+1) for i in range(total_vagas)]
+        
+        self.historico: list[History_log] = []
         # print([vaga.ocupada for vaga in self.vagas])
         # for vaga in self.vagas:
         #     vaga._ocupada = False
@@ -12,26 +17,25 @@ class Estacionamento:
         #     exit(0)
 
 
-    def estacionar(self, veiculo, numero_vaga):
-        vaga = self.vagas[numero_vaga - 1]
+    def estacionar(self, veiculo: Veiculo, numero_vaga: int) -> None:
+        vaga: Vaga = self.vagas[numero_vaga - 1]
         vaga.ocupar(veiculo)
-        self.historico.append({"acao": "entrada", "placa": veiculo.placa})
+        log: History_log = History_log(action="entrada", car_plate=veiculo.placa)
+        self.historico.append(log)
 
-    def retirar(self, numero_vaga, horas):
-        vaga = self.vagas[numero_vaga - 1]
-        veiculo = vaga.liberar()
-        tarifa = veiculo.calcular_tarifa(horas)
-        self.historico.append({
-            "acao": "saida",
-            "placa": veiculo.placa,
-            "valor": tarifa
-        })
+    def retirar(self, numero_vaga: int, horas: int) -> float:
+        vaga: Vaga = self.vagas[numero_vaga - 1]
+        veiculo: Veiculo = vaga.liberar()
+        tarifa: float = veiculo.calcular_tarifa(horas)
+        log: History_log = History_log(action="saida", car_plate=veiculo.placa, parking_fee=tarifa)
+        self.historico.append(log)
         return tarifa
 
-    def relatorio(self):
-        ocupadas = sum(1 for v in self.vagas if v.ocupada)
-        livres = len(self.vagas) - ocupadas
-        return {"ocupadas": ocupadas, "livres": livres}
+    def relatorio(self) -> ParkingFullnessReport:
+        ocupadas: int = sum(1 for v in self.vagas if v.ocupada())
+        livres: int = len(self.vagas) - ocupadas
+        report: ParkingFullnessReport = ParkingFullnessReport(available=livres, occupied=ocupadas)
+        return report
 
     # "Outra coisa que devemos modificar é isso aqui. "
     # "Isto não é uma regra de negócio é um acesso a dados. Não deve ficar aqui"
@@ -40,13 +44,13 @@ class Estacionamento:
     #         json.dump(self.historico, f, indent=4)
             
             
-    def obter_status_vagas(self):
-        return [vaga.ocupada for vaga in self.vagas]
+    def obter_status_vagas(self) -> list[bool]:
+        return [vaga.ocupada() for vaga in self.vagas]
     
-    def atualiza_vagas(self):
-        vagas_temp = []
+    def atualiza_vagas(self) -> list[str]:
+        vagas_temp: list[str] = []
         for vaga in self.vagas:
-            if vaga.ocupada: vagas_temp.append(" 🚗")
+            if vaga.ocupada(): vagas_temp.append(" 🚗")
             else: vagas_temp.append("   ")
         return vagas_temp
     
