@@ -28,7 +28,7 @@
     ],
     "extensions": {
        "recommendations": [
-            "astral-sh.ty",
+            "meta.pyrefly",
             "charliermarsh.ruff",
             "ms-python.python",
             "ms-python.vscode-python-envs",

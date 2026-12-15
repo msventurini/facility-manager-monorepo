@@ -19,7 +19,7 @@ line-length = 79
 indent-width = 4
 
 [tool.ruff.lint]
-select = ["E", "W", "F", "I", "N", "A", "D", "ICN"]
+select = ["E", "W", "F", "I", "N", "A", "ICN"]
 
 [tool.ruff.lint.pep8-naming]
 extend-ignore-names = ["X", "X_train", "X_test"]
