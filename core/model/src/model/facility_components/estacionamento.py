@@ -1,10 +1,11 @@
 
-from core.model.src.model.facility_components.vaga import Vaga
-from core.model.src.model.state_data.history_log import HistoryLog
-from core.model.src.model.state_data.parking_fullness_report import (
+
+from model.abstract_classes.veiculo import Veiculo
+from model.facility_components.vaga import Vaga
+from model.state_data.history_log import HistoryLog
+from model.state_data.parking_fullness_report import (
     ParkingFullnessReport,
 )
-from model.abstract_classes.veiculo import Veiculo
 
 
 class Estacionamento:
@@ -18,6 +19,9 @@ class Estacionamento:
         #     vaga._veiculo = None
         #     exit(0)
 
+
+    # def historico(self)-> list[HistoryLog]:
+    #     return self.historico
 
     def estacionar(self, veiculo: Veiculo, numero_vaga: int) -> None:
         vaga: Vaga = self.vagas[numero_vaga - 1]

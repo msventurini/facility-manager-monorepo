@@ -9,11 +9,11 @@ class Veiculo(ABC):
     @property
     def placa(self) -> str:
         return self._placa
-    
+
     @property
     def modelo(self) -> str:
         return self._modelo
-    
+
     @abstractmethod
     def calcular_tarifa(self, horas: int) -> float:
         pass

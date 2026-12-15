@@ -4,11 +4,16 @@ from model.abstract_classes.veiculo import Veiculo
 class Vaga:
     def __init__(self, numero: int, veiculo: Veiculo | None = None) -> None:
         self._numero: int  = numero
-        self._veiculo: Veiculo | None = None
+        self._veiculo: Veiculo | None = veiculo
 
     @property
     def numero(self) -> int:
         return self._numero
+
+    @property
+    def veiculo(self) -> Veiculo | None:
+        return self._veiculo
+
 
     def ocupada(self) -> bool:
         if self._veiculo is None:
@@ -16,9 +21,6 @@ class Vaga:
         else:
             return False
 
-    @property
-    def veiculo(self) -> Veiculo | None:
-        return self._veiculo
 
     def ocupar(self, veiculo: Veiculo) -> None:
         if self._veiculo is not None:
