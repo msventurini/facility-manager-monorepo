@@ -1,4 +1,4 @@
-from .abstract_classes.veiculo import Veiculo
+from model.abstract_classes.veiculo import Veiculo
 
 
 class Vaga:
