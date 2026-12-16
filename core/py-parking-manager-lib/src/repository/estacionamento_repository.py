@@ -45,6 +45,7 @@ class EstacionamentoRepository:
     def carregar(self, estacionamento: Estacionamento) -> None:
 
         try:
+            # noinspection argument-equal-default
             with open(self.ARQUIVO, "r", encoding="utf-8") as arquivo:
                 dados: DadosEstacionamento = json.load(arquivo)
 

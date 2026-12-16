@@ -2,11 +2,11 @@
 from time import sleep
 
 from controller import Controller
-from model.state_data.parking_fullness_report import ParkingFullnessReport
+from model import ParkingFullnessReport
 
 
 def menu() -> None:
-    ctrl = Controller()
+    ctrl: Controller = Controller()
 
     while True:
         mostrar_estacionamento(ctrl)
@@ -44,7 +44,7 @@ def menu() -> None:
             rel: ParkingFullnessReport = ctrl.relatorio()
             vagas_ocupadas_template: str = f"Vagas ocupadas: {rel.occupied}"
             print(f"{vagas_ocupadas_template}, Vagas livres: {rel.available}")
-            input("Enter p/ Menu")
+            _ = input("Enter p/ Menu")
 
         elif opcao == "4":
             ctrl.salvar()
@@ -54,7 +54,7 @@ def menu() -> None:
             print("Opção inválida.")
 
 
-def mostrar_estacionamento(ctrl):
+def mostrar_estacionamento(ctrl: Controller) -> None:
     v = ctrl.obter_status_vagas()
 
     print(f"""\n\n\n\n\n\n\n\n\n\n
@@ -68,10 +68,10 @@ def mostrar_estacionamento(ctrl):
             └───┘  └───┘  └───┘  └───┘  └───┘             Saída
             06     07      08     09     10
             
-        """)
+        """)  # noqa: E501, W291, W293
 
 
-def animacao_entrada(ctrl, numero_vaga):
+def animacao_entrada(ctrl: Controller, numero_vaga: int) -> None:
     v = ctrl.estacionamento.atualiza_vagas()
 
     for pos in range(50, -1, -1):
@@ -96,14 +96,14 @@ def animacao_entrada(ctrl, numero_vaga):
             └───┘  └───┘  └───┘  └───┘  └───┘             Saída
             06     07      08     09     10
             
-        """)
+        """)  # noqa: E501, W291, W293
         sleep(0.1)
 
 
-def animacao_saida(ctrl, numero_vaga):
-    v = ctrl.estacionamento.atualiza_vagas()
+def animacao_saida(ctrl: Controller, numero_vaga: int) -> None:
+    v: list[str] = ctrl.estacionamento.atualiza_vagas()
 
-    posicoes = {
+    posicoes: dict[int, int] = {
         1: 1,
         2: 8,
         3: 15,
@@ -116,7 +116,7 @@ def animacao_saida(ctrl, numero_vaga):
         10: 28,
     }
 
-    inicio = posicoes[numero_vaga]
+    inicio: int = posicoes[numero_vaga]
 
     for pos in range(inicio, 55):
         if pos < 42:
@@ -131,7 +131,7 @@ def animacao_saida(ctrl, numero_vaga):
             └───┘  └───┘  └───┘  └───┘  └───┘             Saída
             06     07      08     09     10
 
-        """)
+        """)  # noqa: E501
         else:
             print(f"""\n\n\n\n\n\n\n\n\n\n
             01     02     03     04     05
@@ -144,6 +144,6 @@ def animacao_saida(ctrl, numero_vaga):
             └───┘  └───┘  └───┘  └───┘  └───┘             Saída
             06     07      08     09     10
 
-        """)
+        """)  # noqa: E501, W291
 
         sleep(0.1)
