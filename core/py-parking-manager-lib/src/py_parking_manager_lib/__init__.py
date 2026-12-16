@@ -1,3 +1,6 @@
 # coding=utf-8
-def hello() -> str:
-    return "Hello from py-parking-manager-lib!"
+
+from view import menu
+
+__all__: list[str] = ["menu"]
+

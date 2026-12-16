@@ -59,7 +59,7 @@ class Estacionamento:
     def atualiza_vagas(self) -> list[str]:
         vagas_temp: list[str] = []
         for vaga in self.vagas:
-            if vaga.ocupada():
+            if vaga.veiculo is not None:
                 vagas_temp.append(" 🚗")
             else:
                 vagas_temp.append("   ")
