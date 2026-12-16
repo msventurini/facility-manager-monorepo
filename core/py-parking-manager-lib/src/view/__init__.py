@@ -1,3 +1,4 @@
-# coding=utf-8
-def hello() -> str:
-    return "Hello from view!"
+
+from view.menu import menu
+
+__all__: list[str] = ["menu"]

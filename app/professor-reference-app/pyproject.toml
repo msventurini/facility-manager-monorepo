@@ -4,10 +4,10 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
-    { name = "Matheus Silveira Venturini", email = "42521920+msventurini@users.noreply.github.com" }
+    { name = "Matheus Silveira Venturini", email = "42521920+msventurini@users.noreply.github.com" },
 ]
 requires-python = ">=3.15"
-dependencies = []
+dependencies = ["py-parking-manager-lib"]
 
 [project.scripts]
 professor-reference-app = "professor_reference_app:main"
@@ -15,3 +15,6 @@ professor-reference-app = "professor_reference_app:main"
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.sources]
+py-parking-manager-lib = { path = "../../core/py-parking-manager-lib", editable = true }
