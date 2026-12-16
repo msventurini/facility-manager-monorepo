@@ -6,9 +6,7 @@
       <module fileurl="file://$PROJECT_DIR$/.idea/facility-manager-monorepo.iml" filepath="$PROJECT_DIR$/.idea/facility-manager-monorepo.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/model.iml" filepath="$PROJECT_DIR$/.idea/model.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/professor-reference-app.iml" filepath="$PROJECT_DIR$/.idea/professor-reference-app.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/repository.iml" filepath="$PROJECT_DIR$/.idea/repository.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/shared.iml" filepath="$PROJECT_DIR$/.idea/shared.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/view.iml" filepath="$PROJECT_DIR$/.idea/view.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/py-parking-manager-lib.iml" filepath="$PROJECT_DIR$/.idea/py-parking-manager-lib.iml" />
     </modules>
   </component>
 </project>

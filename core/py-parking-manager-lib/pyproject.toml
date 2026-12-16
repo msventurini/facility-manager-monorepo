@@ -1,0 +1,18 @@
+[project]
+name = "py-parking-manager-lib"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Matheus Silveira Venturini", email = "42521920+msventurini@users.noreply.github.com" },
+]
+requires-python = ">=3.15"
+dependencies = [
+    "pyrefly>=0.60.0",
+    "ruff>=0.17.7",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+

@@ -5,24 +5,8 @@
             "path": "./app/professor-reference-app",
         },
         {
-            "name": "core/model",
-            "path": "./core/model",
-        },
-        {
-            "name": "core/view",
-            "path": "./core/view",
-        },
-        {
-            "name": "core/controller",
-            "path": "./core/controller",
-        },
-        {
-            "name": "core/repository",
-            "path": "./core/repository",
-        },
-        {
-            "name": "core/data",
-	        "path": "./core/data"
+            "name": "core/py-parking-manager-lib",
+	        "path": "./core/py-parking-manager-lib"
 	    },
 	    {
             "name": "facility-manager",
@@ -111,6 +95,8 @@
             "**/.venv": true,
             "**/__pycache__": true,
             "**/.build": true,
+            "**/.idea": true,
+            "**/.ruff_cache": true,
         },
         
         
