@@ -1,11 +1,12 @@
 from time import sleep
 
-from controller.controller import Controller
+from controller import Controller
+from model.state_data.parking_fullness_report import ParkingFullnessReport
 
 
-def menu():
+def menu() -> None:
     ctrl = Controller()
-    
+
     while True:
         mostrar_estacionamento(ctrl)
         print("\n--- Sistema de Estacionamento ---")
@@ -13,12 +14,12 @@ def menu():
         print("2. Retirar veículo")
         print("3. Relatório")
         print("4. Sair")
-        opcao = input("Escolha: ")
+        opcao: str = input("Escolha: ")
 
         if opcao == "1":
-            tipo = input("Tipo (carro/moto/caminhao): ").lower()
-            placa = input("Placa: ")
-            modelo = input("Modelo: ")
+            tipo: str = input("Tipo (carro/moto/caminhao): ").lower()
+            placa: str = input("Placa: ")
+            modelo: str = input("Modelo: ")
             vaga = int(input("Número da vaga: "))
             try:
                 animacao_entrada(ctrl, vaga)
@@ -36,11 +37,12 @@ def menu():
                 print(f"Veículo retirado. Tarifa: R$ {tarifa}")
             except ValueError as e:
                 print(e)
-            input("Enter p/ Menu")
+            _ : str = input("Enter p/ Menu")
 
         elif opcao == "3":
-            rel = ctrl.relatorio()
-            print(f"Vagas ocupadas: {rel['ocupadas']}, Vagas livres: {rel['livres']}")
+            rel: ParkingFullnessReport = ctrl.relatorio()
+            vagas_ocupadas_template: str = f"Vagas ocupadas: {rel.occupied}"
+            print(f"{vagas_ocupadas_template}, Vagas livres: {rel.available}")
             input("Enter p/ Menu")
 
         elif opcao == "4":
@@ -64,13 +66,13 @@ def mostrar_estacionamento(ctrl):
             └───┘  └───┘  └───┘  └───┘  └───┘             Saída
             06     07      08     09     10
             
-        """)    
-    
+        """)
+
 def animacao_entrada(ctrl, numero_vaga):
         v = ctrl.estacionamento.atualiza_vagas()
-       
+
         for pos in range(50, -1, -1):
-           
+
             if pos == 1 and numero_vaga in [1,6]: break
             if pos == 8 and numero_vaga in [2,7]: break
             if pos == 15 and numero_vaga in [3,8]: break
@@ -89,7 +91,7 @@ def animacao_entrada(ctrl, numero_vaga):
             
         """)
             sleep(0.1)
-            
+
 def animacao_saida(ctrl, numero_vaga):
     v = ctrl.estacionamento.atualiza_vagas()
 
@@ -136,6 +138,6 @@ def animacao_saida(ctrl, numero_vaga):
             06     07      08     09     10
 
         """)
-            
+
 
         sleep(0.1)

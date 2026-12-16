@@ -63,3 +63,9 @@ source = { editable = "core/shared" }
 name = "view"
 version = "0.1.0"
 source = { editable = "core/view" }
+dependencies = [
+    { name = "controller" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "controller", editable = "core/controller" }]
